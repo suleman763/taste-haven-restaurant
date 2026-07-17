@@ -1,0 +1,6 @@
+{
+  "name": "Taste Haven Restaurant",
+  "description": "A premium, modern restaurant website featuring culinary menus, online ordering, a reservation system, and a smart Gemini-powered custom dish builder and image generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

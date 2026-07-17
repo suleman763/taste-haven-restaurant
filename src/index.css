@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-gold-50: #FAF8F2;
+  --color-gold-100: #F3ECCD;
+  --color-gold-200: #EADCA3;
+  --color-gold-300: #DECA72;
+  --color-gold-400: #D0B44B;
+  --color-gold-500: #D4AF37; /* The exact Editorial Gold */
+  --color-gold-600: #AA8825;
+  --color-gold-700: #85671B;
+  --color-gold-800: #654E14;
+  --color-gold-900: #4B3A0E;
+  --color-gold-950: #291E05;
+
+  --color-neutral-50: #F5F2ED; /* Luxurious editorial paper background */
+  --color-neutral-100: #EAE5DB; /* Warm paper separator */
+  --color-neutral-200: #DCD5C6;
+  --color-neutral-300: #C2B6A1;
+  --color-neutral-400: #A2947E;
+  --color-neutral-500: #867965;
+  --color-neutral-600: #6D6150;
+  --color-neutral-700: #544A3C;
+  --color-neutral-800: #3D352B; /* Luxury charcoal-brown for text */
+  --color-neutral-850: #1C1916; /* Warm-black cards */
+  --color-neutral-900: #161412; /* Warm dark layout */
+  --color-neutral-950: #121212; /* Rich editorial dark canvas */
+  
+  --color-copper-50: #faf6f0;
+  --color-copper-900: #2d1e12;
+  --color-copper-950: #1b110a;
+}
+
+@layer base {
+  body {
+    @apply bg-neutral-50 text-neutral-800 antialiased selection:bg-gold-200 transition-colors duration-300;
+  }
+  
+  body.dark {
+    @apply bg-neutral-950 text-neutral-100 selection:bg-gold-900;
+  }
+}
+
+/* Custom styles for slick scrollbar and special elements */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-100 dark:bg-neutral-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gold-500/50 hover:bg-gold-500 rounded-full transition-colors;
+}
+
+.gold-gradient-text {
+  @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 bg-clip-text text-transparent;
+}
+
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(30deg);
+  transition: transform 0.5s ease;
+  z-index: 1;
+}
+
+.shimmer-btn:hover::after {
+  transform: translate(50%, 50%) rotate(30deg);
+}
+
